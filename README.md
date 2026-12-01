@@ -56,7 +56,7 @@ pnpm run check   # format check + production build
 pnpm run build   # compile assets/css/compiled.css, then hugo --minify
 ```
 
-The example site is built into `exampleSite/public` and deployed to GitHub Pages from `main`. When packaging the theme, ship the regenerated `assets/css/compiled.css`; Hugo only fingerprints and minifies it. The theme has no Nginx or container configuration; mount it in a Hugo site or serve the static output from your own runtime.
+The example site is built into `exampleSite/public` and deployed to GitHub Pages from `master`. When packaging the theme, ship the regenerated `assets/css/compiled.css`; Hugo only fingerprints and minifies it. The theme has no Nginx or container configuration; mount it in a Hugo site or serve the static output from your own runtime.
 
 ## License
 
