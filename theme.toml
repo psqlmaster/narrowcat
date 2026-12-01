@@ -1,6 +1,6 @@
 name = "Narrowcat"
 license = "BSD-3-Clause"
-licenselink = "https://github.com/psqlmaster/narrowcat/blob/main/LICENSE"
+licenselink = "https://github.com/psqlmaster/narrowcat/blob/master/LICENSE"
 description = "A reading-first Hugo theme built with Tailwind CSS 4.0. Maintained fork of hugo-narrow v2: custom color schemes, dark mode, adaptive dock, and responsive design."
 homepage = "https://github.com/psqlmaster/narrowcat"
 demosite = "https://sqlmaster.mooo.com/"

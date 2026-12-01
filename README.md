@@ -1,4 +1,4 @@
-![Narrowcat screenshot](https://raw.githubusercontent.com/psqlmaster/narrowcat/main/images/screenshot.png)
+![Narrowcat screenshot](https://raw.githubusercontent.com/psqlmaster/narrowcat/master/images/screenshot.png)
 
 # Narrowcat
 
@@ -32,7 +32,7 @@ module:
     - path: github.com/psqlmaster/narrowcat
 ```
 
-Requires Hugo Extended 0.165.0 or newer. Pin a release tag (see [releases](https://github.com/psqlmaster/narrowcat/releases)) instead of tracking `main`.
+Requires Hugo Extended 0.165.0 or newer. Pin a release tag (see [releases](https://github.com/psqlmaster/narrowcat/releases)) instead of tracking `master`.
 
 ## Development environment
 
