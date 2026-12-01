@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "repo": "/home/su/repository/web/narrowcat",
+  "comparison": {
+    "kind": "commit",
+    "commit": "744b8fad332723280a2da7ffd261a7980ca425e8",
+    "parent": "9ab05cffcac7820ea8f224d9d903d63f45cad99a"
+  },
+  "path": "go.mod"
+}

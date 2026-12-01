@@ -1,0 +1,64 @@
+{{/* Comment provider theme sync.
+
+  appearance.js dispatches themeChanged and toggles <html class="dark">; this
+  partial only listens and forwards to each provider API. iframe-based
+  providers need one more sync after their iframe is inserted, handled by a
+  one-shot MutationObserver instead of polling.
+
+  @param {string} provider   giscus | utterances | twikoo | artalk | comentario
+  @param {string} container  Selector of the comments container
+  @param {bool}   initial    Whether to sync once on load, defaults to true
+*/}}
+{{- $provider := .provider -}}
+{{- $container := .container -}}
+{{- $initial := .initial | default true -}}
+<script>
+  (function () {
+    "use strict";
+
+    const container = document.querySelector("{{ $container }}");
+
+    function isDark() {
+      return document.documentElement.classList.contains("dark");
+    }
+
+    function sync() {
+      if (!container) return;
+      {{- if eq $provider "giscus" }}
+      const frame = container.querySelector("iframe.giscus-frame");
+      frame?.contentWindow?.postMessage(
+        { giscus: { setConfig: { theme: isDark() ? "dark" : "light" } } },
+        "https://giscus.app"
+      );
+      {{- else if eq $provider "utterances" }}
+      const frame = container.querySelector("iframe.utterances-frame");
+      frame?.contentWindow?.postMessage(
+        { type: "set-theme", theme: isDark() ? "github-dark" : "github-light" },
+        "https://utteranc.es"
+      );
+      {{- else if eq $provider "twikoo" }}
+      window.twikoo?.update();
+      {{- else if eq $provider "artalk" }}
+      window.artalk?.setDarkMode(isDark() ? "dark" : "light");
+      {{- else if eq $provider "comentario" }}
+      container.querySelector("comentario-comments")?.setAttribute("theme", isDark() ? "dark" : "light");
+      {{- end }}
+    }
+
+    {{ if $initial }}sync();{{ end }}
+    document.addEventListener("themeChanged", sync);
+
+    {{- if or (eq $provider "giscus") (eq $provider "utterances") }}
+    if (container) {
+      const observer = new MutationObserver(() => {
+        const frame = container.querySelector("iframe");
+        if (!frame) return;
+        observer.disconnect();
+        frame.addEventListener("load", sync, { once: true });
+        sync();
+      });
+      observer.observe(container, { childList: true, subtree: true });
+    }
+    {{- end }}
+  })();
+</script>

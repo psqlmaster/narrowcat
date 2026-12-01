@@ -1,0 +1,93 @@
+{{/* Mermaid diagram support
+  Load the Mermaid library based on configuration
+*/}}
+
+{{/* Read the global config */}}
+{{- $globalMermaid := site.Params.mermaid -}}
+{{- $globalEnabled := false -}}
+
+{{- if $globalMermaid -}}
+	{{- if eq (printf "%T" $globalMermaid) "bool" -}}
+		{{- $globalEnabled = $globalMermaid -}}
+	{{- else -}}
+		{{- $globalEnabled = $globalMermaid.enabled | default false -}}
+	{{- end -}}
+{{- end -}}
+
+{{/* Page-level config overrides the global one; an explicit false disables it */}}
+{{- $shouldLoad := $globalEnabled -}}
+{{- if isset .Params "mermaid" -}}
+	{{- if eq (printf "%T" .Params.mermaid) "bool" -}}
+		{{- $shouldLoad = .Params.mermaid -}}
+	{{- else -}}
+		{{- $shouldLoad = .Params.mermaid.enabled | default false -}}
+	{{- end -}}
+{{- end -}}
+
+{{/* Load the library when the page has Mermaid diagrams and the config allows it */}}
+{{- if and $shouldLoad (.Store.Get "hasMermaid") -}}
+	<!-- Mermaid diagram support -->
+  <style>
+    /* Center rendered Mermaid SVGs */
+    svg[id^="mermaid-"] {
+      display: block;
+      margin: 0 auto;
+    }
+  </style>
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs";
+
+    // Read the current theme
+    function getCurrentTheme() {
+      const isDark = document.documentElement.classList.contains("dark");
+      return isDark ? "dark" : "default";
+    }
+
+    // Initialize Mermaid
+    const theme = getCurrentTheme();
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: theme,
+      securityLevel: "loose",
+    });
+
+    // Save the original sources before Mermaid renders
+    document.querySelectorAll(".mermaid").forEach((element) => {
+      if (!element.getAttribute("data-original-code")) {
+        // Keep the original plain-text content
+        const originalCode = element.textContent.trim();
+        element.setAttribute("data-original-code", originalCode);
+      }
+    });
+
+    // React to theme change events
+    window.addEventListener("themeChanged", async () => {
+      const newTheme = getCurrentTheme();
+
+      try {
+        // Reset rendered diagrams and restore the sources
+        document.querySelectorAll(".mermaid").forEach((element) => {
+          const originalCode = element.getAttribute("data-original-code");
+          if (originalCode) {
+            // Clear the processed flag
+            element.removeAttribute("data-processed");
+            // Restore the plain-text source
+            element.textContent = originalCode;
+          }
+        });
+
+        // Re-initialize
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: newTheme,
+          securityLevel: "loose",
+        });
+
+        // Re-render every diagram
+        await mermaid.run();
+      } catch (error) {
+        console.error("Mermaid theme update failed:", error);
+      }
+    });
+  </script>
+{{- end -}}

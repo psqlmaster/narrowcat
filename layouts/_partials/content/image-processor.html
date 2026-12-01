@@ -1,0 +1,114 @@
+{{/* Resolve responsive image data for Markdown images and covers.
+
+  Local raster resources get a width ladder derived from `contentWidth` and,
+  for JPEG/PNG sources, a parallel WebP srcset. External and static images keep
+  their original URL and only receive the shared `sizes` value.
+
+  Params:
+  - context: current page context
+  - src: image path or URL
+  - sizes: optional override for the sizes attribute
+
+  Stores: imageUrl, imageSrcset, imageWebpSrcset, imageSizes, imageWidth,
+  imageHeight
+*/}}
+
+{{- $context := .context -}}
+{{- $src := .src | string -}}
+{{- $imageConfig := partialCached "config/image.html" $context "image" -}}
+
+{{/* Initialize core variables */}}
+{{- $resource := false -}}
+{{- $isExternal := false -}}
+{{- $finalUrl := "" -}}
+{{- $searchPath := $src -}}
+{{- $isRootRelative := hasPrefix $src "/" -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- $srcset := "" -}}
+{{- $webpSrcset := "" -}}
+
+{{/* Detect external URLs */}}
+{{- if or
+	(hasPrefix $src "http://")
+	(hasPrefix $src "https://")
+	(hasPrefix $src "data:")
+	(hasPrefix $src "blob:")
+-}}
+	{{- $isExternal = true -}}
+	{{- $finalUrl = $src -}}
+{{- else -}}
+	{{/* Normalize the path so a leading slash does not break relURL on subpath sites */}}
+	{{- if hasPrefix $src "./" -}}
+		{{- $searchPath = strings.TrimPrefix "./" $src -}}
+	{{- else if hasPrefix $src "/" -}}
+		{{- $searchPath = strings.TrimPrefix "/" $src -}}
+	{{- end -}}
+
+	{{/* Root-relative paths resolve against global resources or static files; relative paths prefer page resources */}}
+	{{- if not $isRootRelative -}}
+		{{- with $context.Resources.GetMatch $searchPath -}}
+			{{- $resource = . -}}
+			{{- $finalUrl = .RelPermalink -}}
+		{{- end -}}
+	{{- end -}}
+
+	{{- if not $resource -}}
+		{{- with resources.Get $searchPath -}}
+			{{- $resource = . -}}
+			{{- $finalUrl = .RelPermalink -}}
+		{{- else -}}
+			{{- $finalUrl = $searchPath | relURL -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+{{/* Read dimensions and build the responsive width ladder from the content width */}}
+{{- if and $resource (not $isExternal) -}}
+	{{- $mediaType := $resource.MediaType.SubType -}}
+	{{- if in (slice "jpeg" "jpg" "png" "gif" "webp" "avif") $mediaType -}}
+		{{- $width = $resource.Width -}}
+		{{- $height = $resource.Height -}}
+	{{- end -}}
+
+	{{- if and (gt $width 0) (in (slice "jpeg" "jpg" "png" "webp" "avif") $mediaType) -}}
+		{{- $maxWidth := int (math.Min (float $width) (mul $imageConfig.contentWidthPx 2)) -}}
+		{{- $widths := slice -}}
+		{{- range $imageConfig.widthRatios -}}
+			{{- $candidate := int (math.Round (mul $imageConfig.contentWidthPx .)) -}}
+			{{- if and (gt $candidate 0) (lt $candidate $width) (le $candidate $maxWidth) -}}
+				{{- $widths = $widths | append $candidate -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $widths = $widths | append $maxWidth | uniq | sort -}}
+
+		{{- $convertWebp := and $imageConfig.webp (in (slice "jpeg" "jpg" "png") $mediaType) -}}
+		{{- $parts := slice -}}
+		{{- $webpParts := slice -}}
+		{{- range $widths -}}
+			{{- $url := $finalUrl -}}
+			{{- if lt . $width -}}
+				{{- $url = ($resource.Resize (printf "%dx" .)).RelPermalink -}}
+			{{- end -}}
+			{{- $parts = $parts | append (printf "%s %dw" $url .) -}}
+			{{- if $convertWebp -}}
+				{{- $webp := $resource.Process (printf "resize %dx webp q%d" . $imageConfig.quality) -}}
+				{{- $webpParts = $webpParts | append (printf "%s %dw" $webp.RelPermalink .) -}}
+			{{- end -}}
+		{{- end -}}
+		{{- $srcset = delimit $parts ", " -}}
+		{{- if gt (len $webpParts) 0 -}}
+			{{- $webpSrcset = delimit $webpParts ", " -}}
+		{{- end -}}
+	{{- end -}}
+{{- end -}}
+
+{{- $sizes := .sizes | default $imageConfig.sizes -}}
+
+{{/* Store the resolved data on the context */}}
+{{- $context.Store.Set "imageUrl" $finalUrl -}}
+{{- $context.Store.Set "imageSrcset" $srcset -}}
+{{- $context.Store.Set "imageWebpSrcset" $webpSrcset -}}
+{{- $context.Store.Set "imageSizes" $sizes -}}
+{{- $context.Store.Set "imageWidth" $width -}}
+{{- $context.Store.Set "imageHeight" $height -}}

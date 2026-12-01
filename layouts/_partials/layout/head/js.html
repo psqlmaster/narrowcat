@@ -1,0 +1,32 @@
+{{/* Main bundle */}}
+{{ partial "layout/script.html" (dict "path" "js/main.js") }}
+
+{{/* Search script - loaded only when search is enabled so the index engine stays out of the global bundle */}}
+{{- $searchConfig := partial "config/search.html" . -}}
+{{- if $searchConfig.enabled -}}
+	{{ partial "layout/script.html" (dict "path" "js/search.js") }}
+{{- end -}}
+
+{{/* Table of contents script - loaded only when the TOC is enabled and this page has headings */}}
+{{- $tocConfig := partial "config/toc.html" . -}}
+{{- if and $tocConfig.enabled (ne .TableOfContents `<nav id="TableOfContents"></nav>`) -}}
+	{{ partial "layout/script.html" (dict "path" "js/toc.js") }}
+{{- end -}}
+
+{{/* Gallery JavaScript - smart-gallery is vendored in assets/js/lib */}}
+{{ if or (.Store.Get "galleryEnabled") (.Store.Get "lightboxEnabled") }}
+	{{ partial "layout/script.html" (dict "path" "js/gallery.js") }}
+{{ end }}
+
+{{/* Custom JS files */}}
+{{- range resources.Match "js/custom/*.js" }}
+	{{ partial "layout/script.html" (dict
+		"resource" .
+		"targetPath" (printf "js/custom/%s" .Name)
+	)
+	}}
+{{- end }}
+
+{{ if .Site.Params.analytics.provider -}}
+	{{ partial "features/analytics.html" . }}
+{{- end }}

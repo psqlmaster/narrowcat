@@ -1,0 +1,19 @@
+{{/* Comments placeholder
+
+  Shared block shown when a comment provider is not configured or unknown.
+  Extracted from the "not configured" markup previously duplicated in every
+  comments partial.
+
+  @param {string} icon    Icon name under assets/icons/, defaults to "message-circle"
+  @param {string} message Notice text, defaults to the comments.notConfigured i18n string
+  @param {string} id      Optional container element id (used by provider scripts)
+*/}}
+
+{{- $icon := .icon | default "message-circle" -}}
+{{- $message := .message | default (T "comments.notConfigured") -}}
+{{- $id := .id | default "" -}}
+
+
+<div {{ with $id }}id="{{ . }}"{{ end }} class="text-muted-foreground py-6 text-sm">
+	{{ $message }}
+</div>

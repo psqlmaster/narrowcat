@@ -1,0 +1,42 @@
+en:
+  locale: en
+  label: "English"
+  weight: 1
+  # Optional: override the site-level dateFormat from params.yaml per language
+  # params:
+  #   dateFormat:
+  #     long: ":date_long"
+  #     short: ":date_short"
+  #     month: "January 2006"
+
+
+# ja:
+#   locale: ja-JP
+#   label: "日本語"
+#   weight: 3
+
+# fr:
+#   locale: fr-FR
+#   label: "Français"
+#   weight: 4
+
+# de:
+#   locale: de-DE
+#   label: "Deutsch"
+#   weight: 5
+
+# es:
+#   locale: es-ES
+#   label: "Español"
+#   weight: 6
+
+# ru:
+#   locale: ru-RU
+#   label: "Русский"
+#   weight: 7
+
+# ar:
+#   locale: ar
+#   label: "العربية"
+#   direction: rtl
+#   weight: 8

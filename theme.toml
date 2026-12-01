@@ -1,0 +1,71 @@
+name = "Narrowcat"
+license = "BSD-3-Clause"
+licenselink = "https://github.com/psqlmaster/narrowcat/blob/main/LICENSE"
+description = "A reading-first Hugo theme built with Tailwind CSS 4.0. Maintained fork of hugo-narrow v2: custom color schemes, dark mode, adaptive dock, and responsive design."
+homepage = "https://github.com/psqlmaster/narrowcat"
+demosite = "https://sqlmaster.mooo.com/"
+tags = [
+  "blog",
+  "personal",
+  "portfolio",
+  "responsive",
+  "tailwindcss",
+  "tailwindcss 4.0",
+  "dark-mode",
+  "custom-theme",
+  "modern",
+  "clean",
+  "minimal"
+]
+features = [
+  "Tailwind CSS 4.0",
+  "custom theme support",
+  "dark mode support",
+  "responsive design",
+  "toc support",
+  "search support",
+  "comments support",
+  "analytics support",
+  "code highlighting",
+  "math support",
+  "Mermaid support"
+]
+min_version = "0.165.0"
+browser_support = [
+  "Chrome >= 114",
+  "Firefox >= 125",
+  "Safari >= 17",
+  "Edge >= 114"
+]
+
+
+[author]
+name = "psqlmaster"
+homepage = "https://github.com/psqlmaster"
+
+[[dependencies]]
+name = "Tailwind CSS"
+version = "^4.0.0"
+description = "CSS framework"
+
+
+
+[hugo]
+min = "0.165.0"
+extended = true
+
+[theme_features]
+responsive = true
+dark_mode = true
+multilingual = true
+search = true
+comments = true
+analytics = true
+syntax_highlighting = true
+math = true
+diagrams = true
+
+[build_requirements]
+node = ">=18.0.0"
+npm = ">=8.0.0"
+hugo_extended = true

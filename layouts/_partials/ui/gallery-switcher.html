@@ -1,0 +1,17 @@
+{{/* Gallery layout switcher button.
+
+  Emits a single <template>; gallery.js clones it in front of each gallery
+  group. Clicking cycles the layout between justified, masonry and grid.
+*/}}
+<template id="gallery-layout-switcher">
+	<div class="gallery-layout-switcher">
+		<button
+			type="button"
+			class="layout-btn"
+			aria-label="{{ T `ui.galleryLayoutSwitch` }}"
+			title="{{ T `ui.galleryLayoutSwitch` }}"
+		>
+			{{ partial "features/icon.html" (dict "name" "layout" "size" "sm") }}
+		</button>
+	</div>
+</template>
