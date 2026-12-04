@@ -15,7 +15,7 @@
     <script>{{ $themeInit.Content | safeJS }}</script>
 	</head>
 
-	{{- $contentWidth := .Site.Params.contentWidth | default `56rem` -}}
+	{{- $contentWidth := .Site.Params.contentWidth | default `75%` -}}
 	{{- $backdropBlur := .Site.Params.backdropBlur | default 12 -}}
 	{{- $grainSize := .Site.Params.grainSize | default 0 -}}
 	{{- $pageStyle := printf `--content-width-base: %s; --backdrop-blur-base: %vpx; --grain-size-base: %v;` $contentWidth $backdropBlur $grainSize -}}

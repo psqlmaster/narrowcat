@@ -1,7 +1,7 @@
 {{/* Home page content block: a highlighted welcome card. */}}
 {{- with .Content -}}
 	<section class="home-welcome border-border bg-card flex items-start gap-2 rounded-xl border p-5 md:p-6">
-		<span class="text-primary mt-1 shrink-0" aria-hidden="true">
+		<span class="text-primary mt-[2.5rem] flex shrink-0 items-center leading-none" aria-hidden="true">
 			{{ partial "features/icon.html" (dict "name" "megaphone" "size" "md" "ariaLabel" "") }}
 		</span>
 		<div class="prose max-w-none min-w-0 flex-1">{{ . }}</div>

@@ -25,10 +25,14 @@
 	{{- errorf "params.image.quality must be between 1 and 100 (got %v)" $quality -}}
 {{- end -}}
 
-{{/* `contentWidth` accepts rem, px, or a unitless number of pixels. */}}
-{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "56rem")) -}}
+{{/* `contentWidth` accepts rem, px, a percentage of the viewport, or a
+unitless number of pixels. Percentages are approximated against a 90rem
+viewport for the srcset ladder; the CSS itself keeps the exact % value. */}}
+{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "75%")) -}}
 {{- $contentWidthPx := 0.0 -}}
-{{- if hasSuffix $contentWidth "rem" -}}
+{{- if hasSuffix $contentWidth "%" -}}
+	{{- $contentWidthPx = mul (float (strings.TrimSuffix "%" $contentWidth)) 14.4 -}}
+{{- else if hasSuffix $contentWidth "rem" -}}
 	{{- $contentWidthPx = mul (float (strings.TrimSuffix "rem" $contentWidth)) 16 -}}
 {{- else if hasSuffix $contentWidth "px" -}}
 	{{- $contentWidthPx = float (strings.TrimSuffix "px" $contentWidth) -}}
@@ -36,7 +40,7 @@
 	{{- $contentWidthPx = float $contentWidth -}}
 {{- end -}}
 {{- if le $contentWidthPx 0 -}}
-	{{- errorf "params.contentWidth must be a positive rem/px length (got %q)" $contentWidth -}}
+	{{- errorf "params.contentWidth must be a positive rem/px/% length (got %q)" $contentWidth -}}
 {{- end -}}
 
 {{/* Fractions of the reading width; the browser picks a candidate from
@@ -49,6 +53,6 @@
 	"quality" $quality
 	"contentWidth" $contentWidth
 	"contentWidthPx" $contentWidthPx
-	"sizes" (printf "(min-width: %s) %s, 100vw" $contentWidth $contentWidth)
+	"sizes" (printf "(min-width: %.0fpx) %.0fpx, 100vw" $contentWidthPx $contentWidthPx)
 	"widthRatios" $widthRatios
 -}}

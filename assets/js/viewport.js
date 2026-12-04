@@ -26,9 +26,10 @@ function initRangeControl({ name, baseProperty, fallback, storageKey, format, ap
 
   const min = Number(range.min);
   const max = Number(range.max);
-  const parsedBase = Number.parseFloat(
-    getComputedStyle(container).getPropertyValue(baseProperty).trim()
-  );
+  const rawBase = getComputedStyle(container).getPropertyValue(baseProperty).trim();
+  // Percent-based widths (the default) are not on the rem slider scale; keep
+  // the fallback until the user picks an explicit rem value.
+  const parsedBase = rawBase.includes("%") ? NaN : Number.parseFloat(rawBase);
   const defaultValue = clamp(Number.isFinite(parsedBase) ? parsedBase : fallback, min, max);
   const stored = Number.parseInt(readStorage(storageKey), 10);
   const initialValue =
