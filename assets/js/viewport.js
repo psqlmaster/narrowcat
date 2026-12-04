@@ -45,7 +45,17 @@ function initRangeControl({ name, baseProperty, fallback, storageKey, format, ap
     return next;
   };
 
-  update(initialValue);
+  // Only write the CSS variable when there is an explicit stored choice; on a
+  // fresh visit the page must keep its server-side base width.
+  const hasStored = Number.isInteger(stored) && stored >= min && stored <= max;
+  if (hasStored) {
+    update(initialValue);
+  } else {
+    range.value = String(defaultValue);
+    const text = format(defaultValue);
+    output.value = text;
+    output.textContent = text;
+  }
 
   range.addEventListener("input", () => {
     update(Number(range.value));
