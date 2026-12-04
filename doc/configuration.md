@@ -96,7 +96,7 @@ appearance panel; their choice is stored in `localStorage` and wins afterwards.
 params:
   backdropBlur: 12      # 0-24 px blur radius for dock, popovers, context bar
   grainSize: 25         # 0-100 background grain texture (0 = off)
-  contentWidth: "75%" # default: % of viewport (rem/px also accepted); users get a 40-90rem slider
+  contentWidth: "65%" # default: % of viewport (rem/px also accepted); users get a 40-90rem slider
 ```
 
 All three are also adjustable at runtime in the appearance panel (persisted per browser).

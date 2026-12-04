@@ -28,7 +28,7 @@
 {{/* `contentWidth` accepts rem, px, a percentage of the viewport, or a
 unitless number of pixels. Percentages are approximated against a 90rem
 viewport for the srcset ladder; the CSS itself keeps the exact % value. */}}
-{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "75%")) -}}
+{{- $contentWidth := strings.TrimSpace (string (site.Params.contentWidth | default "65%")) -}}
 {{- $contentWidthPx := 0.0 -}}
 {{- if hasSuffix $contentWidth "%" -}}
 	{{- $contentWidthPx = mul (float (strings.TrimSuffix "%" $contentWidth)) 14.4 -}}
