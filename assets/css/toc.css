@@ -109,7 +109,7 @@ html[data-toc-pinned="true"] #toc-pin-off {
     right: calc(env(safe-area-inset-right) + var(--dock-size) + 1.5rem);
     bottom: auto;
     left: auto;
-    width: 18rem;
+    width: 14.4rem;
     max-height: calc(100dvh - 2rem);
     transform: translateX(6px);
   }
