@@ -38,7 +38,7 @@ title: My Site
 mainSections: ["posts"]        # drives recent posts, archives, search index
 
 pagination:
-  pagerSize: 6                 # posts per page on list pages
+  pagerSize: 20                # posts per page on list pages (default); pagination starts after the first page
 
 taxonomies:                    # required if you use categories/tags/series features
   category: categories
@@ -134,7 +134,7 @@ The home layout composes sections listed in `home.contentOrder`:
 ```yaml
 params:
   home:
-    recentPostsCount: 3
+    recentPostsCount: 5      # default; "View all" goes to the first list page
     contentOrder:
       - author-section     # avatar, name, tagline, social links (params.author)
       - recent-posts       # cards from mainSections

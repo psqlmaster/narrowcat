@@ -1,8 +1,8 @@
 {{/* Recent posts cards */}}
 {{- $sections := site.MainSections | default (slice "posts") -}}
-{{- $count := 3 -}}
+{{- $count := 5 -}}
 {{- with site.Params.home -}}
-	{{- if isset . "recentPostsCount" -}}{{- $count = .recentPostsCount -}}{{- end -}}
+	{{- with .recentPostsCount -}}{{- $count = . -}}{{- end -}}
 {{- end -}}
 {{- $posts := where site.RegularPages "Section" "in" $sections | first $count -}}
 {{- $allURL := printf "%s/" (index $sections 0) | relLangURL -}}

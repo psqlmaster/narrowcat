@@ -21,7 +21,7 @@ permalinks:
 
 # pagination
 pagination:
-  pagerSize: 6
+  pagerSize: 20
   path: "page"
 
 

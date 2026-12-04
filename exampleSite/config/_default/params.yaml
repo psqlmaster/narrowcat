@@ -68,7 +68,7 @@ colorScheme: "default"
 
 # Home page configuration
 home:
-  recentPostsCount: 3 # Number of recent post cards on the home page
+  recentPostsCount: 5 # Number of recent post cards on the home page
   # Available sections: author-section, recent-posts, featured-projects, page-content
   # Add a custom file in layouts/_partials/home/ and list its name here (without .html).
   contentOrder:
