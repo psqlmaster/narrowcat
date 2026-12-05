@@ -1,9 +1,15 @@
-{{/* Home page content block: a highlighted welcome card. */}}
+{{/* Home page content block: a highlighted welcome card.
+
+  The megaphone is not markup: it is drawn by CSS (see .home-welcome in
+  assets/css/components.css) as a ::before of the first text block, sized in em. It therefore sits
+  on the first line of the welcome text whatever that block is - a paragraph or a heading. The icon
+  itself is passed to CSS as a data URI in the --home-welcome-icon custom property. */}}
 {{- with .Content -}}
-	<section class="home-welcome border-border bg-card flex items-start gap-2 rounded-xl border p-5 md:p-6">
-		<span class="text-primary mt-1 flex shrink-0 items-center leading-none" aria-hidden="true">
-			{{ partial "features/icon.html" (dict "name" "megaphone" "size" "md" "ariaLabel" "") }}
-		</span>
-		<div class="prose max-w-none min-w-0 flex-1">{{ . }}</div>
+	{{- $icon := resources.Get "icons/megaphone.svg" -}}
+	<section
+		class="home-welcome border-border bg-card rounded-xl border p-5 md:p-6"
+		{{- with $icon }} style="--home-welcome-icon: url('data:image/svg+xml;base64,{{ .Content | base64Encode }}')"{{ end }}
+	>
+		<div class="prose max-w-none min-w-0">{{ . }}</div>
 	</section>
 {{- end -}}

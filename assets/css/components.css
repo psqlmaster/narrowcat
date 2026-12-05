@@ -884,6 +884,24 @@ summary.alert-header::-webkit-details-marker {
   }
 }
 
+/* Home welcome card ------------------------------------------------------
+   The megaphone is drawn on the first line of the welcome text, not placed next to the block: it
+   inherits that block's font-size (em) and baseline, so it stays on the first line whether the
+   content starts with a paragraph or a heading. See _partials/home/page-content.html for the
+   --home-welcome-icon data URI. */
+
+.home-welcome .prose > :first-child::before {
+  content: "";
+  display: inline-block;
+  width: 1.05em;
+  height: 1.05em;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.18em;
+  background-color: var(--primary);
+  -webkit-mask: var(--home-welcome-icon, none) center / contain no-repeat;
+  mask: var(--home-welcome-icon, none) center / contain no-repeat;
+}
+
 /* High contrast / forced colors ---------------------------------------- */
 
 @media (forced-colors: active) {
